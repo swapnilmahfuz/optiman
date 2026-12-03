@@ -1,3 +1,4 @@
+
 name: Deploy Optiman storefront
 on:
   workflow_dispatch:
@@ -50,6 +51,7 @@ jobs:
         run: |
           ssh -i "$RUNNER_TEMP/ssh/key" -p 1157 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/ssh/known_hosts" optiman1@mail.srv1.whitednsservice.com "bash -s -- '$SELECTED_SHA' '$OPERATION'" <<'REMOTE'
           set -euo pipefail
+          export PATH="/opt/alt/python311/bin:$PATH"
           selected_sha="$1"
           operation="$2"
           cd /home/optiman1/optiman-deploy/repo
